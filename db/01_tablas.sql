@@ -3,6 +3,8 @@
 --  01_tablas.sql — creación de las 12 tablas con sus restricciones
 --
 --  Proyecto Intermodular · 2.º DAW · IES Azarquiel
+--  Versión 2 (15/12/2026): columnas añadidas para cubrir el mockup
+--  (ficha de producto, obradores, trazas de alérgenos, regalo, eventos).
 --  Para volver a ejecutarlo desde cero, descomenta el bloque DROP.
 -- =====================================================================
 
@@ -32,7 +34,12 @@ CREATE TABLE obrador (
     ciudad      VARCHAR2(60),
     email       VARCHAR2(120),
     telefono    VARCHAR2(20),
-    CONSTRAINT pk_obrador PRIMARY KEY (id)
+    responsable VARCHAR2(100),
+    descripcion VARCHAR2(1000),
+    anio_inicio NUMBER(4),
+    imagen_url  VARCHAR2(255),
+    CONSTRAINT pk_obrador PRIMARY KEY (id),
+    CONSTRAINT ck_obrador_anio CHECK (anio_inicio BETWEEN 1900 AND 2100)
 );
 
 CREATE TABLE origen (
@@ -40,6 +47,7 @@ CREATE TABLE origen (
     pais        VARCHAR2(60)  NOT NULL,
     region      VARCHAR2(80),
     finca       VARCHAR2(100),
+    descripcion VARCHAR2(500),
     CONSTRAINT pk_origen PRIMARY KEY (id)
 );
 
@@ -52,7 +60,15 @@ CREATE TABLE chocolate (
     peso_g          NUMBER(6),
     precio          NUMBER(8,2)   NOT NULL,
     notas_cata      VARCHAR2(500),
+    descripcion     VARCHAR2(1000),
+    ingredientes    VARCHAR2(500),
+    maridaje        VARCHAR2(200),
+    sabor_floral    NUMBER(1),
+    sabor_acido     NUMBER(1),
+    sabor_afrutado  NUMBER(1),
+    sabor_tostado   NUMBER(1),
     imagen_url      VARCHAR2(255),
+    destacado       NUMBER(1)     DEFAULT 0 NOT NULL,
     activo          NUMBER(1)     DEFAULT 1 NOT NULL,
     obrador_id      NUMBER(10)    NOT NULL,
     origen_id       NUMBER(10),
@@ -61,6 +77,11 @@ CREATE TABLE chocolate (
     CONSTRAINT ck_chocolate_porcentaje CHECK (porcentaje BETWEEN 0 AND 100),
     CONSTRAINT ck_chocolate_peso       CHECK (peso_g > 0),
     CONSTRAINT ck_chocolate_precio     CHECK (precio >= 0),
+    CONSTRAINT ck_chocolate_sabor      CHECK (sabor_floral   BETWEEN 1 AND 5
+                                      AND sabor_acido    BETWEEN 1 AND 5
+                                      AND sabor_afrutado BETWEEN 1 AND 5
+                                      AND sabor_tostado  BETWEEN 1 AND 5),
+    CONSTRAINT ck_chocolate_destacado  CHECK (destacado IN (0, 1)),
     CONSTRAINT ck_chocolate_activo     CHECK (activo IN (0, 1)),
     CONSTRAINT fk_chocolate_obrador FOREIGN KEY (obrador_id) REFERENCES obrador (id),
     CONSTRAINT fk_chocolate_origen  FOREIGN KEY (origen_id)  REFERENCES origen (id)
@@ -76,7 +97,9 @@ CREATE TABLE alergeno (
 CREATE TABLE chocolate_alergeno (
     chocolate_id  NUMBER(10) NOT NULL,
     alergeno_id   NUMBER(10) NOT NULL,
+    tipo          VARCHAR2(10) DEFAULT 'CONTIENE' NOT NULL,
     CONSTRAINT pk_chocolate_alergeno PRIMARY KEY (chocolate_id, alergeno_id),
+    CONSTRAINT ck_choc_alerg_tipo CHECK (tipo IN ('CONTIENE', 'TRAZAS')),
     CONSTRAINT fk_choc_alerg_chocolate FOREIGN KEY (chocolate_id) REFERENCES chocolate (id) ON DELETE CASCADE,
     CONSTRAINT fk_choc_alerg_alergeno  FOREIGN KEY (alergeno_id)  REFERENCES alergeno (id)
 );
@@ -119,12 +142,14 @@ CREATE TABLE usuario (
     direccion     VARCHAR2(200),
     tipo_cliente  VARCHAR2(10),
     cif           VARCHAR2(9),
+    newsletter    NUMBER(1)     DEFAULT 0 NOT NULL,
     activo        NUMBER(1)     DEFAULT 1 NOT NULL,
     fecha_alta    DATE          DEFAULT SYSDATE NOT NULL,
     CONSTRAINT pk_usuario PRIMARY KEY (id),
     CONSTRAINT uq_usuario_email UNIQUE (email),
     CONSTRAINT ck_usuario_rol CHECK (rol IN ('CLIENTE', 'DIRECCION', 'ADMINISTRACION', 'SALA', 'TIENDA', 'ALMACEN')),
     CONSTRAINT ck_usuario_tipo_cliente CHECK (tipo_cliente IN ('PARTICULAR', 'HOSTELERIA')),
+    CONSTRAINT ck_usuario_newsletter CHECK (newsletter IN (0, 1)),
     CONSTRAINT ck_usuario_activo CHECK (activo IN (0, 1)),
     -- Solo los clientes llevan tipo de cliente; los empleados lo dejan vacío
     CONSTRAINT ck_usuario_cliente CHECK (
@@ -145,6 +170,9 @@ CREATE TABLE pedido (
     tipo             VARCHAR2(10)  NOT NULL,
     estado           VARCHAR2(10)  DEFAULT 'PENDIENTE' NOT NULL,
     direccion_envio  VARCHAR2(200),
+    es_regalo        NUMBER(1)     DEFAULT 0 NOT NULL,
+    mensaje_regalo   VARCHAR2(500),
+    gastos_envio     NUMBER(8,2)   DEFAULT 0 NOT NULL,
     ref_stripe       VARCHAR2(100),
     numero_factura   VARCHAR2(20),
     fecha_factura    DATE,
@@ -156,6 +184,8 @@ CREATE TABLE pedido (
     CONSTRAINT uq_pedido_factura UNIQUE (numero_factura),
     CONSTRAINT ck_pedido_tipo   CHECK (tipo IN ('ONLINE', 'HOSTELERIA')),
     CONSTRAINT ck_pedido_estado CHECK (estado IN ('PENDIENTE', 'PAGADO', 'ENVIADO', 'ENTREGADO', 'CANCELADO')),
+    CONSTRAINT ck_pedido_regalo CHECK (es_regalo IN (0, 1)),
+    CONSTRAINT ck_pedido_envio  CHECK (gastos_envio >= 0),
     CONSTRAINT ck_pedido_total  CHECK (total >= 0),
     CONSTRAINT fk_pedido_usuario FOREIGN KEY (usuario_id) REFERENCES usuario (id)
 );
@@ -200,10 +230,14 @@ CREATE TABLE evento (
     titulo       VARCHAR2(120)  NOT NULL,
     descripcion  VARCHAR2(1000),
     fecha_hora   TIMESTAMP      NOT NULL,
+    duracion_min NUMBER(4)      NOT NULL,
+    apto_familias NUMBER(1)     DEFAULT 0 NOT NULL,
     aforo        NUMBER(4)      NOT NULL,
     precio       NUMBER(8,2)    NOT NULL,
     CONSTRAINT pk_evento PRIMARY KEY (id),
     CONSTRAINT ck_evento_tipo   CHECK (tipo IN ('CATA', 'TALLER')),
+    CONSTRAINT ck_evento_duracion CHECK (duracion_min > 0),
+    CONSTRAINT ck_evento_familias CHECK (apto_familias IN (0, 1)),
     CONSTRAINT ck_evento_aforo  CHECK (aforo > 0),
     CONSTRAINT ck_evento_precio CHECK (precio >= 0)
 );
