@@ -59,3 +59,13 @@ desktop.ini
 *.tmp
 *.bak
 *.swp
+
+
+# ===== Claude Code / IA (configuración local, no se sube) =====
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+
+# ===== Archivos generados con Claude (documentos, borradores) =====
+outputs/
