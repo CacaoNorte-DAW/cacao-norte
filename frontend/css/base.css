@@ -1,1 +1,68 @@
 /* Estilos generales y ajustes sobre Bootstrap. */
+
+:root {
+  --bs-body-bg: var(--color-crema);
+  --bs-body-color: var(--color-texto);
+  --bs-body-font-family: var(--font-sans);
+  --bs-border-color: var(--color-borde);
+  --bs-heading-color: var(--color-cacao);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* El pie queda abajo aunque la página tenga poco contenido */
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--titulo-xl); }
+h2 { font-size: var(--titulo-lg); }
+h3 { font-size: var(--titulo-sm); font-weight: 600; }
+
+a {
+  color: var(--color-cacao);
+}
+
+a:hover {
+  color: var(--color-marron);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-caramelo);
+  outline-offset: 3px;
+}
+
+/* El Figma usa 1200px de contenido; Bootstrap llega hasta 1320px */
+@media (min-width: 1200px) {
+  .container {
+    max-width: calc(var(--ancho-contenido) + var(--bs-gutter-x, 1.5rem));
+  }
+}
+
+/* Texto pequeño en mayúsculas que va encima de los títulos */
+.antetitulo {
+  color: var(--color-verde);
+  font-family: var(--font-sans);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

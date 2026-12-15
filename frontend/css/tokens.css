@@ -1,1 +1,93 @@
-/* Colores, fuentes y espaciados del Figma (variables CSS). Único sitio donde se definen. */
+/* Sistema de diseño del Figma. Es el único sitio donde se definen colores y
+   fuentes: el resto de archivos usa estas variables con var(--...). */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/cormorant-garamond.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("../assets/fonts/cormorant-garamond-italic.woff2") format("woff2");
+  font-weight: 500 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jost";
+  src: url("../assets/fonts/jost.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Marca */
+  --color-cacao: #5B3A29;
+  --color-caramelo: #C27C2C;
+  --color-crema: #F6EFE9;
+  --color-marron: #7A4E36;
+  --color-verde: #2F6F62;
+  --color-dorado: #C9A24B;
+
+  /* Textos */
+  --color-tinta: #2A1C14;
+  --color-texto: #5A4335;
+  --color-texto-suave: #7D6455;
+
+  /* Fondos y bordes */
+  --color-blanco: #FFFFFF;
+  --color-superficie: #FBF7F3;
+  --color-arena: #EFE5DC;
+  --color-borde: #E6D9CD;
+  --color-foto: #D9C3AF;
+
+  /* Estados */
+  --color-aviso: #7F4D12;
+  --color-aviso-fondo: #F6E7D2;
+  --color-ok-fondo: #E2EFEB;
+
+  /* Un color por país de origen (envoltorio de la tableta) */
+  --origen-ecuador: #2F6F62;
+  --origen-peru: #9C4A2F;
+  --origen-venezuela: #6B4A8A;
+  --origen-madagascar: #B5542C;
+  --origen-republica-dominicana: #8C6A2A;
+  --origen-ghana: #3E5C7A;
+  --origen-vietnam: #7A3B4E;
+  --origen-tanzania: #5E6B2E;
+
+  /* Tipografía */
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, sans-serif;
+  --texto-xs: 0.75rem;
+  --texto-sm: 0.875rem;
+  --texto-md: 1rem;
+  --texto-lg: 1.125rem;
+  --titulo-sm: 1.5rem;
+  --titulo-md: 2rem;
+  --titulo-lg: clamp(2.125rem, 1.5rem + 2.2vw, 3.25rem);
+  --titulo-xl: clamp(2.75rem, 2rem + 3vw, 4rem);
+
+  /* Espaciado */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 0.75rem;
+  --espacio-4: 1rem;
+  --espacio-5: 1.5rem;
+  --espacio-6: 2rem;
+  --espacio-7: 3rem;
+  --espacio-seccion: clamp(3.5rem, 2rem + 5vw, 6rem);
+
+  /* Formas */
+  --radio-sm: 0.375rem;
+  --radio-md: 0.625rem;
+  --radio-lg: 1.5rem;
+  --radio-pill: 999px;
+  --sombra-tarjeta: 0 14px 24px -12px rgb(42 28 20 / 0.3);
+  --ancho-contenido: 1200px;
+}
