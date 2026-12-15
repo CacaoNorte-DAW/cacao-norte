@@ -61,11 +61,33 @@ desktop.ini
 *.swp
 
 
-# ===== Claude Code / IA (configuración local, no se sube) =====
+# ===== Herramientas de IA (configuración local, no se sube) =====
 .claude/
 CLAUDE.md
 CLAUDE.local.md
 .mcp.json
+.claudeignore
+AGENTS.md
+AGENTS.override.md
+.agents/
+.codex/
+GEMINI.md
+.gemini/
+.geminiignore
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.github/copilot-instructions.md
+.github/instructions/
+.github/prompts/
+.aider*
+.continue/
+.cline/
+.clinerules*
+.roo/
+.junie/
 
-# ===== Archivos generados con Claude (documentos, borradores) =====
+# ===== Archivos generados con IA (documentos, borradores) =====
 outputs/
