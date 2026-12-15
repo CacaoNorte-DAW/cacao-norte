@@ -93,3 +93,105 @@
   --bs-btn-active-bg: var(--color-tinta);
   --bs-btn-active-border-color: var(--color-tinta);
 }
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  color: var(--color-cacao);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.cabecera-ancho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2) var(--espacio-4);
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: var(--espacio-4);
+}
+
+.cabecera-aviso {
+  padding-block: var(--espacio-2);
+  background: var(--color-cacao);
+  color: var(--color-crema);
+  font-size: var(--texto-sm);
+}
+
+.cabecera-aviso a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cabecera-aviso a:hover {
+  text-decoration: underline;
+}
+
+.cabecera .navbar {
+  --bs-navbar-padding-y: 1rem;
+  --bs-navbar-color: var(--color-cacao);
+  --bs-navbar-hover-color: var(--color-marron);
+  --bs-navbar-nav-link-padding-x: 1.125rem;
+}
+
+.cabecera .nav-link[aria-current="page"] {
+  font-weight: 600;
+}
+
+.cabecera-acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+@media (min-width: 1200px) {
+  .cabecera-acciones {
+    gap: var(--espacio-4);
+  }
+}
+
+.cabecera-icono {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cabecera-icono .icono {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.cabecera-contador {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 1.125rem;
+  padding-inline: 0.25rem;
+  border-radius: var(--radio-pill);
+  background: var(--color-caramelo);
+  color: var(--color-tinta);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+  text-align: center;
+}
+
+.cabecera-menu {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-cacao);
+  color: var(--color-crema);
+}
