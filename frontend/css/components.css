@@ -329,3 +329,183 @@
     border-top: 1px solid currentColor;
   }
 }
+
+/* ---------- Tarjeta de producto ---------- */
+
+.producto {
+  --color-origen: var(--color-cacao);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background: var(--color-blanco);
+  transition: box-shadow 0.2s;
+}
+
+.producto:hover {
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.producto[data-origen="ecuador"] { --color-origen: var(--origen-ecuador); }
+.producto[data-origen="peru"] { --color-origen: var(--origen-peru); }
+.producto[data-origen="venezuela"] { --color-origen: var(--origen-venezuela); }
+.producto[data-origen="madagascar"] { --color-origen: var(--origen-madagascar); }
+.producto[data-origen="republica-dominicana"] { --color-origen: var(--origen-republica-dominicana); }
+.producto[data-origen="ghana"] { --color-origen: var(--origen-ghana); }
+.producto[data-origen="vietnam"] { --color-origen: var(--origen-vietnam); }
+.producto[data-origen="tanzania"] { --color-origen: var(--origen-tanzania); }
+
+.producto-imagen {
+  display: grid;
+  place-items: center;
+  height: 17rem;
+  padding: var(--espacio-5);
+  background: var(--color-arena);
+}
+
+.producto-foto {
+  max-width: 100%;
+  height: 14rem;
+  object-fit: contain;
+}
+
+.tableta {
+  display: flex;
+  flex-direction: column;
+  width: 10rem;
+  height: 14rem;
+  padding: var(--espacio-4);
+  border-radius: var(--radio-sm);
+  background: var(--color-origen);
+  box-shadow: var(--sombra-tarjeta);
+  color: var(--color-crema);
+}
+
+.tableta-marca,
+.tableta-pais {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Franja dorada discontinua del envoltorio */
+.tableta-marca::after {
+  content: "";
+  display: block;
+  height: 0.625rem;
+  margin: var(--espacio-4) calc(-1 * var(--espacio-4)) 0;
+  background: repeating-linear-gradient(90deg, var(--color-dorado) 0 6px, transparent 6px 12px);
+}
+
+.tableta-porcentaje {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tableta-porcentaje small {
+  font-size: 1.125rem;
+}
+
+.tableta-nombre {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.producto-datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  padding: var(--espacio-5);
+}
+
+.producto-datos p {
+  margin: 0;
+}
+
+.producto-datos h3 a {
+  color: var(--color-tinta);
+  text-decoration: none;
+}
+
+.producto-pais {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-marron);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.producto-pais::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--color-origen);
+}
+
+.producto-detalle {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.producto-datos .producto-notas {
+  margin-top: var(--espacio-2);
+}
+
+.alergenos {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-sm);
+  font-size: var(--texto-sm);
+  font-weight: 500;
+}
+
+.producto-datos .alergenos {
+  margin-block: var(--espacio-3);
+}
+
+.alergenos-aviso {
+  background: var(--color-aviso-fondo);
+  color: var(--color-aviso);
+}
+
+.alergenos-ok {
+  background: var(--color-ok-fondo);
+  color: var(--color-verde);
+}
+
+.producto-compra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.producto-precio {
+  color: var(--color-tinta);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+/* El enlace del título cubre toda la tarjeta; el botón queda por encima */
+.producto-compra .btn {
+  position: relative;
+  z-index: 2;
+}
