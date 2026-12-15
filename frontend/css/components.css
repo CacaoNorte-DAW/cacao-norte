@@ -195,3 +195,137 @@
   background: var(--color-cacao);
   color: var(--color-crema);
 }
+
+/* ---------- Cenefa (inspirada en el damasquinado de Toledo) ---------- */
+
+.cenefa {
+  height: 28px;
+  background: var(--color-tinta);
+}
+
+/* El SVG se usa como máscara para que el color salga de tokens.css */
+.cenefa::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--color-dorado);
+  mask: url("../assets/img/cenefa.svg") repeat-x center;
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  background: var(--color-cacao);
+  color: var(--color-crema);
+  font-size: var(--texto-sm);
+}
+
+.pie a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pie a:not(.logo):hover {
+  text-decoration: underline;
+}
+
+.pie-contenido {
+  padding-block: var(--espacio-6) var(--espacio-5);
+}
+
+.pie-marca {
+  display: grid;
+  gap: var(--espacio-4);
+  align-content: start;
+  margin-bottom: var(--espacio-5);
+}
+
+.pie-titulo {
+  margin: 0;
+  color: var(--color-dorado);
+  font-family: var(--font-sans);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.pie-titulo button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--espacio-4) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.pie-titulo button::after {
+  content: "–";
+}
+
+.pie-titulo button.collapsed::after {
+  content: "+";
+}
+
+.pie-lista {
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-lista li {
+  display: flex;
+  gap: var(--espacio-2);
+  padding-block: 0.125rem;
+}
+
+.pie-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espacio-2) var(--espacio-5);
+  margin-top: var(--espacio-5);
+}
+
+.pie-legal p {
+  margin: 0;
+}
+
+.pie-legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1) var(--espacio-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 991.98px) {
+  .pie-columna {
+    border-bottom: 1px solid currentColor;
+  }
+
+  .pie-lista li:last-child {
+    margin-bottom: var(--espacio-4);
+  }
+}
+
+@media (min-width: 992px) {
+  .pie-contenido {
+    padding-top: var(--espacio-7);
+  }
+
+  .pie-titulo {
+    margin-bottom: var(--espacio-4);
+  }
+
+  .pie-legal {
+    padding-top: var(--espacio-5);
+    border-top: 1px solid currentColor;
+  }
+}
