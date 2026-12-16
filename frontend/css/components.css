@@ -1,0 +1,511 @@
+/* Piezas propias que se repiten: botones, cabecera, pie y tarjeta de producto. */
+
+/* ---------- Iconos y logo ---------- */
+
+.icono {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espacio-3);
+  color: inherit;
+  text-decoration: none;
+}
+
+.logo-simbolo {
+  flex: none;
+  width: 2.875rem;
+  height: 2.875rem;
+}
+
+.logo-grano {
+  fill: var(--color-caramelo);
+}
+
+.logo-texto {
+  display: grid;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.logo-nombre {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 600;
+}
+
+.logo-lema {
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---------- Botones (se usan junto a .btn de Bootstrap) ---------- */
+
+.btn {
+  --bs-btn-font-weight: 500;
+  --bs-btn-padding-x: 1.5rem;
+  --bs-btn-padding-y: 0.625rem;
+  --bs-btn-border-radius: var(--radio-pill);
+}
+
+.btn-caramelo {
+  --bs-btn-color: var(--color-tinta);
+  --bs-btn-bg: var(--color-caramelo);
+  --bs-btn-border-color: var(--color-caramelo);
+  --bs-btn-hover-color: var(--color-tinta);
+  --bs-btn-hover-bg: var(--color-dorado);
+  --bs-btn-hover-border-color: var(--color-dorado);
+  --bs-btn-active-color: var(--color-tinta);
+  --bs-btn-active-bg: var(--color-dorado);
+  --bs-btn-active-border-color: var(--color-dorado);
+}
+
+.btn-cacao {
+  --bs-btn-color: var(--color-crema);
+  --bs-btn-bg: var(--color-cacao);
+  --bs-btn-border-color: var(--color-cacao);
+  --bs-btn-hover-color: var(--color-crema);
+  --bs-btn-hover-bg: var(--color-marron);
+  --bs-btn-hover-border-color: var(--color-marron);
+  --bs-btn-active-color: var(--color-crema);
+  --bs-btn-active-bg: var(--color-tinta);
+  --bs-btn-active-border-color: var(--color-tinta);
+}
+
+.btn-contorno {
+  --bs-btn-color: var(--color-cacao);
+  --bs-btn-border-color: var(--color-cacao);
+  --bs-btn-hover-color: var(--color-crema);
+  --bs-btn-hover-bg: var(--color-cacao);
+  --bs-btn-hover-border-color: var(--color-cacao);
+  --bs-btn-active-color: var(--color-crema);
+  --bs-btn-active-bg: var(--color-tinta);
+  --bs-btn-active-border-color: var(--color-tinta);
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabecera {
+  color: var(--color-cacao);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.cabecera-ancho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-2) var(--espacio-4);
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: var(--espacio-4);
+}
+
+.cabecera-aviso {
+  padding-block: var(--espacio-2);
+  background: var(--color-cacao);
+  color: var(--color-crema);
+  font-size: var(--texto-sm);
+}
+
+.cabecera-aviso a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cabecera-aviso a:hover {
+  text-decoration: underline;
+}
+
+.cabecera .navbar {
+  --bs-navbar-padding-y: 1rem;
+  --bs-navbar-color: var(--color-cacao);
+  --bs-navbar-hover-color: var(--color-marron);
+  --bs-navbar-nav-link-padding-x: 1.125rem;
+}
+
+.cabecera .nav-link[aria-current="page"] {
+  font-weight: 600;
+}
+
+.cabecera-acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+}
+
+@media (min-width: 1200px) {
+  .cabecera-acciones {
+    gap: var(--espacio-4);
+  }
+}
+
+.cabecera-icono {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-2);
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.cabecera-icono .icono {
+  width: 1.5em;
+  height: 1.5em;
+}
+
+.cabecera-contador {
+  position: absolute;
+  top: 0;
+  right: 0;
+  min-width: 1.125rem;
+  padding-inline: 0.25rem;
+  border-radius: var(--radio-pill);
+  background: var(--color-caramelo);
+  color: var(--color-tinta);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.125rem;
+  text-align: center;
+}
+
+.cabecera-menu {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-cacao);
+  color: var(--color-crema);
+}
+
+/* ---------- Cenefa (inspirada en el damasquinado de Toledo) ---------- */
+
+.cenefa {
+  height: 28px;
+  background: var(--color-tinta);
+}
+
+/* El SVG se usa como máscara para que el color salga de tokens.css */
+.cenefa::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--color-dorado);
+  mask: url("../assets/img/cenefa.svg") repeat-x center;
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  background: var(--color-cacao);
+  color: var(--color-crema);
+  font-size: var(--texto-sm);
+}
+
+.pie a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pie a:not(.logo):hover {
+  text-decoration: underline;
+}
+
+.pie-contenido {
+  padding-block: var(--espacio-6) var(--espacio-5);
+}
+
+.pie-marca {
+  display: grid;
+  gap: var(--espacio-4);
+  align-content: start;
+  margin-bottom: var(--espacio-5);
+}
+
+.pie-titulo {
+  margin: 0;
+  color: var(--color-dorado);
+  font-family: var(--font-sans);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.pie-titulo button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--espacio-4) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+}
+
+.pie-titulo button::after {
+  content: "–";
+}
+
+.pie-titulo button.collapsed::after {
+  content: "+";
+}
+
+.pie-lista {
+  gap: var(--espacio-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie-lista li {
+  display: flex;
+  gap: var(--espacio-2);
+  padding-block: 0.125rem;
+}
+
+.pie-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--espacio-2) var(--espacio-5);
+  margin-top: var(--espacio-5);
+}
+
+.pie-legal p {
+  margin: 0;
+}
+
+.pie-legal ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-1) var(--espacio-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 991.98px) {
+  .pie-columna {
+    border-bottom: 1px solid currentColor;
+  }
+
+  .pie-lista li:last-child {
+    margin-bottom: var(--espacio-4);
+  }
+}
+
+@media (min-width: 992px) {
+  .pie-contenido {
+    padding-top: var(--espacio-7);
+  }
+
+  .pie-titulo {
+    margin-bottom: var(--espacio-4);
+  }
+
+  .pie-legal {
+    padding-top: var(--espacio-5);
+    border-top: 1px solid currentColor;
+  }
+}
+
+/* ---------- Tarjeta de producto ---------- */
+
+.producto {
+  --color-origen: var(--color-cacao);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-lg);
+  background: var(--color-blanco);
+  transition: box-shadow 0.2s;
+}
+
+.producto:hover {
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.producto[data-origen="ecuador"] { --color-origen: var(--origen-ecuador); }
+.producto[data-origen="peru"] { --color-origen: var(--origen-peru); }
+.producto[data-origen="venezuela"] { --color-origen: var(--origen-venezuela); }
+.producto[data-origen="madagascar"] { --color-origen: var(--origen-madagascar); }
+.producto[data-origen="republica-dominicana"] { --color-origen: var(--origen-republica-dominicana); }
+.producto[data-origen="ghana"] { --color-origen: var(--origen-ghana); }
+.producto[data-origen="vietnam"] { --color-origen: var(--origen-vietnam); }
+.producto[data-origen="tanzania"] { --color-origen: var(--origen-tanzania); }
+
+.producto-imagen {
+  display: grid;
+  place-items: center;
+  height: 17rem;
+  padding: var(--espacio-5);
+  background: var(--color-arena);
+}
+
+.producto-foto {
+  max-width: 100%;
+  height: 14rem;
+  object-fit: contain;
+}
+
+.tableta {
+  display: flex;
+  flex-direction: column;
+  width: 10rem;
+  height: 14rem;
+  padding: var(--espacio-4);
+  border-radius: var(--radio-sm);
+  background: var(--color-origen);
+  box-shadow: var(--sombra-tarjeta);
+  color: var(--color-crema);
+}
+
+.tableta-marca,
+.tableta-pais {
+  font-size: 0.5625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Franja dorada discontinua del envoltorio */
+.tableta-marca::after {
+  content: "";
+  display: block;
+  height: 0.625rem;
+  margin: var(--espacio-4) calc(-1 * var(--espacio-4)) 0;
+  background: repeating-linear-gradient(90deg, var(--color-dorado) 0 6px, transparent 6px 12px);
+}
+
+.tableta-porcentaje {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.tableta-porcentaje small {
+  font-size: 1.125rem;
+}
+
+.tableta-nombre {
+  margin-top: auto;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.producto-datos {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--espacio-1);
+  padding: var(--espacio-5);
+}
+
+.producto-datos p {
+  margin: 0;
+}
+
+.producto-datos h3 a {
+  color: var(--color-tinta);
+  text-decoration: none;
+}
+
+.producto-pais {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  color: var(--color-marron);
+  font-size: var(--texto-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.producto-pais::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--color-origen);
+}
+
+.producto-detalle {
+  color: var(--color-texto-suave);
+  font-size: var(--texto-sm);
+}
+
+.producto-datos .producto-notas {
+  margin-top: var(--espacio-2);
+}
+
+.alergenos {
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-2);
+  padding: var(--espacio-2) var(--espacio-3);
+  border-radius: var(--radio-sm);
+  font-size: var(--texto-sm);
+  font-weight: 500;
+}
+
+.producto-datos .alergenos {
+  margin-block: var(--espacio-3);
+}
+
+.alergenos-aviso {
+  background: var(--color-aviso-fondo);
+  color: var(--color-aviso);
+}
+
+.alergenos-ok {
+  background: var(--color-ok-fondo);
+  color: var(--color-verde);
+}
+
+.producto-compra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+
+.producto-precio {
+  color: var(--color-tinta);
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+/* El enlace del título cubre toda la tarjeta; el botón queda por encima */
+.producto-compra .btn {
+  position: relative;
+  z-index: 2;
+}
